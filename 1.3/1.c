@@ -18,43 +18,48 @@ int main() {
     int r;
     unsigned int n;
     printf("Enter number n: ");
-    scanf("%d", &n);
-    printf("Enter number a: ");
-    scanf("%d", &a);
-    printf("Enter number b: ");
-    scanf("%d", &b);
-    int y[n];
-    int z[n];
-    int c[n];
-    for (int i = 0; i < n; i++) {
-        y[i] = -30 + 5 * i;
+    scanf("%u", &n);
+    if (n < 1) {
+        printf("Number should be bigger than or equal to 1\n");
+        return 1;
     }
-    for (int i = 0; i < n; i++) {
-        if (-20 < y[i] && y[i] < 10) {
-            z[i] = 1 - a * y[i];
+    else {
+        printf("Enter number a: ");
+        scanf("%d", &a);
+        printf("Enter number b: ");
+        scanf("%d", &b);
+        int y[n];
+        int z[n];
+        int c[n];
+        for (int i = 0; i < n; i++) {
+            y[i] = -30 + 5 * i;
         }
-        else {
-            z[i] = 7 - b * y[i];
+        for (int i = 0; i < n; i++) {
+            if (-20 < y[i] && y[i] < 10) {
+                z[i] = 1 - a * y[i];
+            }
+            else {
+                z[i] = 7 - b * y[i];
+            }
         }
-    }
-    for (int i = 0; i < n; i++) {
-        c[i] = pow(-1, i) * b + z[i];
-    }
-
-    r = c[0];
-
-    for (int i = 1; i < n; i++) {
-        if (c[i] > r) {
-            r = c[i];
+        for (int i = 0; i < n; i++) {
+            c[i] = z[i] + ((i % 2 == 0) ? -b : b);
         }
+
+        r = c[0];
+
+        for (int i = 1; i < n; i++) {
+            if (c[i] > r) {
+                r = c[i];
+            }
+        }
+
+        printArray("Y", y, n);
+        printArray("Z", z, n);
+        printArray("C", c, n);
+
+
+        printf("MAX: %d", r);
+        return 0;
     }
-
-    printArray("Y", y, n);
-    printArray("Z", z, n);
-    printArray("R", c, n);
-
-
-    printf("MAX: %d", r);
-
-    return 0;
 }
