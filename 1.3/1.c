@@ -1,65 +1,41 @@
 #include <stdio.h>
-#include <math.h>
+#include <string.h>
+#include <stdbool.h>
+#include "void.h"
 
+int main(void) {
+    char text[256];
+    bool isp = true;
 
-void printArray(const char* name, int arr[], int u) {
-    printf("%s: ", name);
+    printf("Enter the text: ");
+    fgets(text, sizeof(text), stdin);
+    text[strcspn(text, "\n")] = '\0';
 
-    for (int i = 0; i < u; i++) {
-        printf("%d ", arr[i]);
-    }
+    to_lower(text);
+    removeSpaces(text);
 
-    printf("\n");
-}
-
-int main() {
-    int a;
-    int b;
-    int r;
-    unsigned int n;
-    printf("Enter number n: ");
-    scanf("%u", &n);
-    if (n < 1) {
-        printf("Number should be bigger than or equal to 1\n");
-        return 1;
-    }
-    else {
-        printf("Enter number a: ");
-        scanf("%d", &a);
-        printf("Enter number b: ");
-        scanf("%d", &b);
-        int y[n];
-        int z[n];
-        int c[n];
-        for (int i = 0; i < n; i++) {
-            y[i] = -30 + 5 * i;
-        }
-        for (int i = 0; i < n; i++) {
-            if (-20 < y[i] && y[i] < 10) {
-                z[i] = 1 - a * y[i];
-            }
-            else {
-                z[i] = 7 - b * y[i];
-            }
-        }
-        for (int i = 0; i < n; i++) {
-            c[i] = z[i] + ((i % 2 == 0) ? -b : b);
-        }
-
-        r = c[0];
-
-        for (int i = 1; i < n; i++) {
-            if (c[i] > r) {
-                r = c[i];
-            }
-        }
-
-        printArray("Y", y, n);
-        printArray("Z", z, n);
-        printArray("C", c, n);
-
-
-        printf("MAX: %d", r);
+    if (strchr(text, '\n') == NULL && !feof(stdin)) {
+        printf("Oni-chan, it's too big!\n");
         return 0;
     }
+
+    for (int i = 0; text[i] != '\0'; i++) {
+        push(text[i]);
+        enqueue(text[i]);
+    }
+
+    for (int i = 0; text[i] != '\0'; i++) {
+        if (pop() != dequeue()) {
+            isp = false;
+        }
+    }
+
+    printf("Text is palindrome:\n");
+    if (isp && text[0] != '\0') {
+        printf("Yes\n");
+    } else {
+        printf("No\n");
+    }
+
+    return 0;
 }
