@@ -8,27 +8,16 @@ int main(void) {
     bool isp = true;
 
     printf("Enter the text: ");
-    if (fgets(text, sizeof(text), stdin) == NULL) {
-        printf("Input error!\n");
-        return 1;
-    }
-
-    size_t length = strlen(text);
-    if (length > 0 && text[length - 1] == '\n') {
-        text[length - 1] = '\0';
-    } else {
-        int ch = getchar();
-        if (ch != '\n' && ch != EOF) {
-            while (ch != '\n' && ch != EOF) {
-                ch = getchar();
-            }
-            printf("Oni-chan, it's too big!\n");
-            return 0;
-        }
-    }
+    fgets(text, sizeof(text), stdin);
+    text[strcspn(text, "\n")] = '\0';
 
     to_lower(text);
     removeSpaces(text);
+
+    if (strchr(text, '\n') == NULL && !feof(stdin)) {
+        printf("Oni-chan, it's too big!\n");
+        return 0;
+    }
 
     for (int i = 0; text[i] != '\0'; i++) {
         push(text[i]);
